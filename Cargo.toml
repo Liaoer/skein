@@ -20,24 +20,24 @@ exclude = [
 rust-version = "1.88.0"
 
 [dependencies]
-bevy_app = "0.17"
-bevy_log = "0.17"
-bevy_ecs = "0.17"
-bevy_gltf = "0.17"
-bevy_reflect = "0.17"
-bevy_scene = "0.17"
-bevy_platform = "0.17"
+bevy_app = { path = "../../bevy_engine/crates/bevy_app" }
+bevy_log = { path = "../../bevy_engine/crates/bevy_log" }
+bevy_ecs = { path = "../../bevy_engine/crates/bevy_ecs" }
+bevy_gltf = { path = "../../bevy_engine/crates/bevy_gltf" }
+bevy_reflect = { path = "../../bevy_engine/crates/bevy_reflect" }
+bevy_scene = { path = "../../bevy_engine/crates/bevy_scene" }
+bevy_platform = { path = "../../bevy_engine/crates/bevy_platform" }
 serde = "1.0"
 serde_json = "1.0"
 tracing = "0.1"
 
 # wasm can't support brp, so disable the dependency entirely
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
-bevy_remote = { version = "0.17", optional = true }
+bevy_remote = { path = "../../bevy_engine/crates/bevy_remote", optional = true }
 
 [dev-dependencies]
 # bevy = { version = "0.17", features = ["jpeg", "experimental_pbr_pcss"] }
-bevy = "0.17"
+bevy = { path = "../../bevy_engine" }
 serde = { version = "1.0", features = ["derive"] }
 test-components = { path = "./test-components" }
 
